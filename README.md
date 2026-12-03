@@ -1,4 +1,4 @@
-# PortfolioAI — Full Stack Rose Gold Edition
+# PortfolioAI — Full Stack Edition
 
 A full-stack portfolio builder: React + Vite frontend, Express API, persistent SQLite database (via sql.js WebAssembly), account authentication, AI writing endpoints, PDF resume text extraction, multiple portfolios, publishing routes and HTML export.
 
