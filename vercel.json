@@ -10,12 +10,8 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/p/(.*)",
-      "destination": "/api"
+      "source": "/p/:slug",
+      "destination": "/api/p/:slug"
     }
   ]
 }
