@@ -7,7 +7,15 @@ const starter=(name='Your Name')=>({name,role:'Creative Developer & UI/UX Design
 const themes=[{id:'bloom',name:'Bloom',type:'Creative',tone:'blush',desc:'Soft editorial layout with expressive typography.'},{id:'atelier',name:'Atelier',type:'Professional',tone:'cream',desc:'Refined, minimal and beautifully structured.'},{id:'orbit',name:'Orbit',type:'Developer',tone:'lilac',desc:'A crisp modern layout for digital makers.'},{id:'muse',name:'Muse',type:'Creative',tone:'peach',desc:'A visual-first canvas for creative minds.'},{id:'sienna',name:'Sienna',type:'Professional',tone:'sand',desc:'Warm, confident and quietly premium.'},{id:'mono',name:'Mono',type:'Developer',tone:'slate',desc:'Bold contrast and focused project storytelling.'}]
 const palettes=['#bd8290','#d6a28f','#a88dbb','#8ca99b','#8b9db9','#c49b62','#6e8390']
 const groups=[{title:'WORKSPACE',items:[['overview','Overview',LayoutDashboard],['editor','My portfolio',PanelsTopLeft],['projects','Projects',FolderKanban]]},{title:'MAKE IT YOURS',items:[['templates','Templates',Layers],['design','Design studio',Palette],['ai','AI writing studio',Sparkles]]}]
-async function request(path,token,options={}){const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:`Bearer ${token}`}:{})};const r=await fetch(API+path,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`);return data}
+async function request(path,token,options={}){
+ const cleanPath=String(path||'').replace(/^\/+/, '').replace(/^(?:api\/)+/i, '')
+ const url=`${API}/${cleanPath}`
+ const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{Authorization:`Bearer ${token}`}:{})}
+ const r=await fetch(url,{...options,headers})
+ const data=await r.json().catch(()=>({}))
+ if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`)
+ return data
+}
 function App(){
  const [token,setToken]=useState(localStorage.getItem('pai-token')||'')
  const [user,setUser]=useState(null),[portfolios,setPortfolios]=useState([]),[portfolioId,setPortfolioId]=useState('')
