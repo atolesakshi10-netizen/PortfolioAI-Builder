@@ -2,5 +2,20 @@
 {
   "version": 2,
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "functions": {
+    "api/handler.js": {
+      "includeFiles": "server/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/handler?__path=/api/:path*"
+    },
+    {
+      "source": "/p/:slug",
+      "destination": "/api/handler?__path=/p/:slug"
+    }
+  ]
 }
