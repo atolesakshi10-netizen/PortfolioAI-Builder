@@ -52,3 +52,7 @@ Publishing creates a public route on the backend host. `localhost` URLs only wor
 - Without `OPENAI_API_KEY`, live AI requests show a setup message; no fake AI response is returned.
 - PDF parsing supports selectable text. Scanned image-only PDFs require OCR, not included.
 - Resume text is parsed by your local backend. It is sent to OpenAI only when you explicitly use an AI feature with resume context.
+
+
+## Website Link
+- https://portfolio-ai-builder-eight.vercel.app/
